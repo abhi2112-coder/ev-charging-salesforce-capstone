@@ -1,0 +1,5 @@
+External_Id__c,Charging_Station__r:External_Id__c,Charging_Port__r:External_Id__c,Issue_Type__c,Priority__c,Status__c,Estimated_Cost__c,Reported_Date__c,Description__c
+MTX-001,STN-003,PRT-007,Connector Damage,High,New,2500,2026-12-10,Connector latch broken; replacement part needed.
+MTX-002,STN-001,PRT-003,Software Error,Medium,New,300,2026-12-11,Port firmware hangs after session end.
+MTX-003,STN-002,,Network Outage,Critical,New,1200,2026-12-11,"Intermittent backhaul loss, sessions fail to start."
+MTX-004,STN-001,PRT-001,Routine Service,Low,New,150,2026-12-12,Quarterly inspection and cleaning.

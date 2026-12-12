@@ -1,0 +1,4 @@
+External_Id__c,Name,Address__c,City__c,Status__c,Grid_Load_Percent__c,Peak_Surcharge_Applied__c
+STN-001,HITEC City Hub,12 Cyber Towers Road,Hyderabad,Active,42,false
+STN-002,Gachibowli Fast Charge,"Plot 8, Financial District",Hyderabad,Active,90,false
+STN-003,Banjara Hills Plaza,"Road No. 12, Banjara Hills",Hyderabad,Under Maintenance,25,false

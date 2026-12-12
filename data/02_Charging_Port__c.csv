@@ -1,0 +1,9 @@
+External_Id__c,Name,Charging_Station__r.External_Id__c,Port_Type__c,Power_kW__c,Status__c
+PRT-001,Port A1,STN-001,Type 2 AC,7.4,Available
+PRT-002,Port A2,STN-001,CCS2 DC Fast,60,Available
+PRT-003,Port A3,STN-001,CHAdeMO,50,Available
+PRT-004,Port B1,STN-002,CCS2 DC Fast,120,Available
+PRT-005,Port B2,STN-002,CCS2 DC Fast,120,Available
+PRT-006,Port B3,STN-002,Bharat DC-001,15,Available
+PRT-007,Port C1,STN-003,Type 2 AC,22,Out of Service
+PRT-008,Port C2,STN-003,Type 2 AC,22,Available

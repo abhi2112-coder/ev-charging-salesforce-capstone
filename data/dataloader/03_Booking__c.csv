@@ -1,0 +1,11 @@
+External_Id__c,Charging_Port__r:External_Id__c,Start_Time__c,End_Time__c,Status__c,Vehicle_Type__c,Customer_Name__c,Customer_Email__c,Estimated_kWh__c
+BKX-001,PRT-001,2027-01-12T04:30:00.000Z,2027-01-12T05:30:00.000Z,Confirmed,Standard,Ravi Teja,ravi@example.com,18
+BKX-002,PRT-001,2027-01-12T06:00:00.000Z,2027-01-12T07:00:00.000Z,Confirmed,Fleet,Metro Cabs,ops@metrocabs.example.com,24
+BKX-003,PRT-002,2027-01-12T04:30:00.000Z,2027-01-12T05:00:00.000Z,Requested,Standard,Anita Rao,anita@example.com,20
+BKX-004,PRT-002,2027-01-12T13:00:00.000Z,2027-01-12T14:00:00.000Z,Confirmed,Standard,Kiran Kumar,kiran@example.com,30
+BKX-005,PRT-004,2027-01-13T05:00:00.000Z,2027-01-13T06:00:00.000Z,Confirmed,Fleet,FleetOne Logistics,dispatch@fleetone.example.com,60
+BKX-006,PRT-004,2027-01-13T06:00:00.000Z,2027-01-13T07:30:00.000Z,Confirmed,Fleet,FleetOne Logistics,dispatch@fleetone.example.com,75
+BKX-007,PRT-005,2027-01-13T12:30:00.000Z,2027-01-13T13:30:00.000Z,Confirmed,Standard,Sneha Reddy,sneha@example.com,45
+BKX-008,PRT-006,2027-01-14T04:00:00.000Z,2027-01-14T05:00:00.000Z,Requested,Standard,Imran Khan,imran@example.com,10
+BKX-009,PRT-008,2027-01-14T09:00:00.000Z,2027-01-14T10:00:00.000Z,Confirmed,Standard,Divya Menon,divya@example.com,15
+BKX-010,PRT-003,2027-01-15T05:30:00.000Z,2027-01-15T06:30:00.000Z,Confirmed,Fleet,GreenRide Taxis,fleet@greenride.example.com,35
