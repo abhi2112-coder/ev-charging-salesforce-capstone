@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Charging_Station__c</fullName>
+    <description>Parent station (master-detail: ports cannot exist without a station).</description>
+    <label>Charging Station</label>
+    <referenceTo>Charging_Station__c</referenceTo>
+    <relationshipLabel>Charging Ports</relationshipLabel>
+    <relationshipName>Charging_Ports</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    <type>MasterDetail</type>
+</CustomField>

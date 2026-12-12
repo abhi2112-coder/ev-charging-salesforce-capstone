@@ -1,0 +1,75 @@
+<template>
+    <lightning-card title="Port Availability &amp; Booking" icon-name="standard:event">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={noStation}>
+                <div class="slds-text-color_weak">Select a station to see its ports.</div>
+            </template>
+            <template lwc:elseif={portsError}>
+                <div class="slds-text-color_error" role="alert">{portsError}</div>
+            </template>
+            <template lwc:elseif={noPorts}>
+                <div class="slds-text-color_weak">This station has no charging ports yet.</div>
+            </template>
+            <template lwc:else>
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox name="port" label="Charging port" value={selectedPortId} options={portOptions} onchange={handlePortChange} required></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input type="date" name="day" label="Day" value={selectedDay} onchange={handleDayChange}></lightning-input>
+                    </div>
+                </div>
+
+                <h3 class="slds-text-heading_small slds-m-top_medium">Booked slots</h3>
+                <div class="slots slds-m-top_x-small">
+                    <template lwc:if={slotsLoading}>
+                        <lightning-spinner alternative-text="Loading slots" size="small"></lightning-spinner>
+                    </template>
+                    <template lwc:elseif={slotsError}>
+                        <div class="slds-text-color_error" role="alert">{slotsError}</div>
+                    </template>
+                    <template lwc:elseif={noSlots}>
+                        <div class="slds-text-color_weak">No bookings for this day – the port is free all day.</div>
+                    </template>
+                    <template lwc:else>
+                        <lightning-datatable key-field="Id" data={slots} columns={columns} hide-checkbox-column></lightning-datatable>
+                    </template>
+                </div>
+
+                <h3 class="slds-text-heading_small slds-m-top_medium">New booking</h3>
+                <template lwc:if={portUnavailable}>
+                    <div class="slds-text-color_error">This port is out of service and cannot be booked.</div>
+                </template>
+                <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_x-small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input name="customerName" label="Customer name" value={customerName} onchange={handleField} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input type="email" name="customerEmail" label="Customer email" value={customerEmail} onchange={handleField}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input type="datetime" name="startTime" label="Start" value={startTime} onchange={handleField} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input type="datetime" name="endTime" label="End" value={endTime} onchange={handleField} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox name="vehicleType" label="Vehicle type" value={vehicleType} options={vehicleOptions} onchange={handleField} required></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input type="number" name="estimatedKwh" label="Estimated kWh" value={estimatedKwh} min="0.1" step="0.1" onchange={handleField} required></lightning-input>
+                    </div>
+                </div>
+                <div class="slds-m-top_small slds-grid slds-grid_vertical-align-center">
+                    <lightning-button variant="brand" label="Book slot" onclick={handleBook} disabled={bookDisabled}></lightning-button>
+                    <template lwc:if={hasEstimate}>
+                        <span class="slds-m-left_medium">Estimated cost: <lightning-formatted-number value={estimate} format-style="currency" currency-code="INR"></lightning-formatted-number></span>
+                    </template>
+                </div>
+                <template lwc:if={isSaving}>
+                    <lightning-spinner alternative-text="Saving booking" size="small"></lightning-spinner>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

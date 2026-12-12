@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Power_kW__c</fullName>
+    <description>Rated output power.</description>
+    <label>Power (kW)</label>
+    <precision>6</precision>
+    <scale>1</scale>
+    <required>true</required>
+    <type>Number</type>
+</CustomField>

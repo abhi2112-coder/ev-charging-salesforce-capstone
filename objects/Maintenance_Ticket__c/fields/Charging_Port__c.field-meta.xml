@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Charging_Port__c</fullName>
+    <description>Affected port, if specific.</description>
+    <label>Charging Port</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Charging_Port__c</referenceTo>
+    <relationshipLabel>Maintenance Tickets</relationshipLabel>
+    <relationshipName>Maintenance_Tickets</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

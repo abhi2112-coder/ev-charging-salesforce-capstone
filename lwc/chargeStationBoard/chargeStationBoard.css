@@ -1,0 +1,20 @@
+.summary { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.content { position: relative; min-height: 4rem; }
+.station-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+.station-card {
+    text-align: left;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    background: #ffffff;
+    cursor: pointer;
+}
+.station-card:hover { border-color: #0176d3; }
+.station-card.selected {
+    border-color: #0176d3;
+    box-shadow: 0 0 0 2px rgba(1, 118, 211, 0.3);
+}

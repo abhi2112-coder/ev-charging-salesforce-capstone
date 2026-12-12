@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="ChargeGrid 360 – Station Board" icon-name="standard:location">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={handleRefresh}></lightning-button-icon>
+        <div class="slds-p-horizontal_medium">
+            <div class="summary slds-m-bottom_small">
+                <template for:each={summary} for:item="row">
+                    <lightning-badge key={row.status} label={row.label}></lightning-badge>
+                </template>
+            </div>
+
+            <lightning-input type="search" variant="label-hidden" label="Search stations" placeholder="Search by station name or city" onchange={handleSearch}></lightning-input>
+
+            <div class="slds-m-top_small content">
+                <template lwc:if={isLoading}>
+                    <lightning-spinner alternative-text="Loading stations" size="small"></lightning-spinner>
+                </template>
+                <template lwc:elseif={errorMessage}>
+                    <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+                </template>
+                <template lwc:elseif={isEmpty}>
+                    <div class="slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                        No charging stations match your search.
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="station-grid">
+                        <template for:each={stations} for:item="s">
+                            <button key={s.id} type="button" class={s.cardClass} data-id={s.id} onclick={handleSelect}>
+                                <div class="slds-text-heading_small">{s.name}</div>
+                                <div class="slds-text-color_weak">{s.city}</div>
+                                <div class="slds-m-vertical_x-small">
+                                    <span class={s.statusClass}>{s.status}</span>
+                                    <template lwc:if={s.surcharge}>
+                                        <span class="slds-badge slds-theme_warning slds-m-left_xx-small">Peak surcharge</span>
+                                    </template>
+                                </div>
+                                <div class="slds-text-body_small">Grid load {s.loadLabel}</div>
+                                <lightning-progress-bar value={s.load} size="small"></lightning-progress-bar>
+                                <div class="slds-text-body_small slds-m-top_x-small">{s.portsLabel}</div>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <template lwc:if={selectedStationId}>
+            <div class="slds-m-top_medium">
+                <c-station-availability record-id={selectedStationId} onbookingcreated={handleRefresh}></c-station-availability>
+            </div>
+        </template>
+    </lightning-card>
+</template>

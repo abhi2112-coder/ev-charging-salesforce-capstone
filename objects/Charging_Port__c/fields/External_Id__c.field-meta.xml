@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Id__c</fullName>
+    <description>Unique key for upsert data loads.</description>
+    <label>External Id</label>
+    <length>50</length>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+    <unique>true</unique>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

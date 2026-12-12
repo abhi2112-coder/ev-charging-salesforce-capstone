@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Port_Availability_Percent__c</fullName>
+    <description>Share of ports free. Edge case: 0 ports returns 0 instead of a divide-by-zero.</description>
+    <label>Port Availability (%)</label>
+    <formula>IF(Total_Ports__c = 0, 0, Available_Ports__c / Total_Ports__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>1</scale>
+    <type>Percent</type>
+</CustomField>

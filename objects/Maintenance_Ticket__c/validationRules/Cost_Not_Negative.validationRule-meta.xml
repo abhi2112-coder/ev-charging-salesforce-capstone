@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cost_Not_Negative</fullName>
+    <active>true</active>
+    <description>Sanity check on cost.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Estimated_Cost__c)), Estimated_Cost__c &lt; 0)</errorConditionFormula>
+    <errorDisplayField>Estimated_Cost__c</errorDisplayField>
+    <errorMessage>Estimated cost cannot be negative.</errorMessage>
+</ValidationRule>

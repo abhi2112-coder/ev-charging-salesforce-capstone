@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>kWh_Must_Be_Positive</fullName>
+    <active>true</active>
+    <description>Energy must be positive.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Estimated_kWh__c)), Estimated_kWh__c &lt;= 0)</errorConditionFormula>
+    <errorDisplayField>Estimated_kWh__c</errorDisplayField>
+    <errorMessage>Estimated kWh must be greater than zero.</errorMessage>
+</ValidationRule>

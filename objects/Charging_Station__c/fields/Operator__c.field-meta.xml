@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Operator__c</fullName>
+    <description>User who operates the station; gets Apex-managed Edit access (StationSharingService).</description>
+    <label>Operator</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Operated Stations</relationshipLabel>
+    <relationshipName>Operated_Stations</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
